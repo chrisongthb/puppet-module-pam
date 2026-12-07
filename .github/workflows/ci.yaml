@@ -15,11 +15,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - ruby: 3.2.4
+          - ruby: 3.2
             openvox: 8
             fixtures: .fixtures.yml
             allow_failure: false
-          - ruby: 3.2.4
+          - ruby: 3.2
             openvox: 8
             fixtures: .fixtures-latest.yml
             allow_failure: true
@@ -59,6 +59,7 @@ jobs:
           - "debian-12"
           - "ubuntu-2204"
           - "ubuntu-2404"
+          - "ubuntu-2604"
         collection:
           - "openvox8"
           - "openvox9"
@@ -77,12 +78,12 @@ jobs:
             set -x
             sudo apt-get remove mysql-server --purge
             sudo apt-get install apparmor-profiles
-            sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.mysqld
+            [ -f /etc/apparmor.d/usr.sbin.mysqld ] && sudo apparmor_parser -R /etc/apparmor.d/usr.sbin.mysqld || true
       - uses: actions/checkout@v7
       - name: Setup ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2.4'
+          ruby-version: '3.2'
           bundler-cache: true
           cache-version: 2
       - name: Run tests
